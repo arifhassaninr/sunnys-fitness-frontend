@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #fff;
+  color: #111;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 1.0;
+}
+
+/* ─── Layout ─── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+
+/* ─── Typography ─── */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #000;
+  background: #caff00; padding: 5px 14px;
+  margin-bottom: 20px;
+}
+
+/* ─── Buttons ─── */
+.btn-black {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #111; color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 15px 32px; border: 2px solid #111;
+  cursor: pointer; transition: all 0.25s ease;
+  text-decoration: none;
+}
+.btn-black:hover { background: #caff00; color: #000; border-color: #caff00; }
+
+.btn-lime {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #caff00; color: #000;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 15px 32px; border: 2px solid #caff00;
+  cursor: pointer; transition: all 0.25s ease;
+  text-decoration: none;
+}
+.btn-lime:hover { background: #000; color: #caff00; border-color: #000; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 13px 30px; border: 2px solid rgba(255,255,255,0.4);
+  cursor: pointer; transition: all 0.25s ease;
+  text-decoration: none;
+}
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+/* ─── Service cards ─── */
+.service-card {
+  background: #fff;
+  border: 1px solid #ebebeb;
+  padding: 36px 32px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: #caff00;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.service-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); transform: translateY(-4px); border-color: #ddd; }
+.service-card:hover::before { transform: scaleX(1); }
+
+/* ─── Amenity pills ─── */
+.amenity-pill {
+  display: flex; align-items: center; gap: 10px;
+  background: #f8f8f6; border: 1px solid #ebebeb;
+  padding: 14px 18px; font-size: 13px; font-weight: 500;
+  color: #333; transition: all 0.2s ease;
+}
+.amenity-pill:hover { background: #caff00; border-color: #caff00; color: #000; }
+
+/* ─── Membership cards ─── */
+.plan-card {
+  background: #fff; border: 1.5px solid #ebebeb;
+  padding: 40px 32px; transition: all 0.3s ease;
+  position: relative;
+}
+.plan-card:hover { border-color: #111; box-shadow: 0 16px 48px rgba(0,0,0,0.12); transform: translateY(-4px); }
+.plan-card.featured { border-color: #111; background: #0a0a0a; color: #fff; }
+
+/* ─── Trainer cards ─── */
+.trainer-card {
+  background: #fff; border: 1px solid #ebebeb;
+  padding: 32px; transition: all 0.3s ease;
+}
+.trainer-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(-3px); }
+
+/* ─── Tool cards ─── */
+.tool-card {
+  background: #f8f8f6; border: 1.5px solid #ebebeb;
+  padding: 48px 40px; transition: all 0.3s ease;
+  text-decoration: none; display: block; color: inherit;
+}
+.tool-card:hover { border-color: #111; background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-4px); }
+
+/* ─── Nav link ─── */
+.nav-link {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  color: #555; text-decoration: none;
+  padding-bottom: 3px; border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.nav-link:hover { color: #111; border-bottom-color: #caff00; }
+.nav-link.active { color: #111; border-bottom-color: #caff00; }
+
+/* ─── Marquee ─── */
+.marquee-wrap { overflow: hidden; background: #0a0a0a; padding: 18px 0; }
+.marquee-inner { display: flex; width: max-content; animation: marquee 25s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── Input ─── */
+.form-input {
+  width: 100%; background: #f8f8f6; border: 1.5px solid #ebebeb;
+  color: #111; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; padding: 14px 16px; outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: #111; background: #fff; }
+.form-input::placeholder { color: #aaa; }
+
+/* ─── WhatsApp float ─── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 56px; height: 56px; background: #25d366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  transition: transform 0.2s ease; text-decoration: none;
+}
+.wa-float:hover { transform: scale(1.1); }
+
+/* ─── Stats ─── */
+.stat-item { padding: 48px 0; text-align: center; border-right: 1px solid #ebebeb; }
+.stat-item:last-child { border-right: none; }
+
+/* ─── Section dividers ─── */
+.dark-band { background: #0a0a0a; color: #fff; }
+.gray-band { background: #f5f5f0; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+/* ─── Fade up animation ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
